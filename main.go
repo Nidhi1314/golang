@@ -1,7 +1,26 @@
+//setup and data model
 package main
+import (
+	"fmt"
+	"net/http"
+	"sync"
+	"time"
+)
 
-import "fmt"
+type Result struct{
+	Url string
+	Status string
+	Latency time.Duration
+	Err error
+}
 
-func main() {
-	fmt.Println("Hello, World!")
+//worker function
+func main(){
+	urls:=[]string{
+
+	}
+	fmt.Printf("started health check on %d targets...\n\n",len(urls))
+	startTime:=time.Now()
+	resultsChannel:=make(chan Result,len(urls))
+	var wg sync.WaitGroup
 }
