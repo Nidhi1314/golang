@@ -147,6 +147,4 @@ edgegate/
 | **LRU eviction** with HashMap + Doubly Linked List | O(1) time complexity for both cache lookups and evictions |
 | **Multi-stage Docker build** | Final image is ~15MB vs ~1GB with the full Go SDK |
 
-## License
 
-MIT
