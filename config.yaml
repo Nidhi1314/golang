@@ -16,3 +16,14 @@ services:
 rate_limit:
   requests_per_second: 10  # Max requests allowed per client IP per second
   burst: 20                # Max burst of requests allowed at once
+
+
+cache:
+  capacity: 100       # Max number of responses to cache
+  ttl_seconds: 30     # How long a cached response is valid
+
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0

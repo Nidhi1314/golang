@@ -22,6 +22,20 @@ type RateLimitConfig struct {
 	Burst             int     `yaml:"burst"`
 }
 
+// CacheConfig holds the caching settings.
+type CacheConfig struct {
+	Capacity   int `yaml:"capacity"`
+	TTLSeconds int `yaml:"ttl_seconds"`
+}
+
+// RedisConfig holds the Redis connection settings.
+type RedisConfig struct {
+	Addr     string `yaml:"addr"`
+	Password string `yaml:"password"`
+	DB       int    `yaml:"db"`
+}
+
+
 // ServerConfig holds the gateway server settings.
 type ServerConfig struct {
 	Port int `yaml:"port"`
@@ -32,6 +46,8 @@ type Config struct {
 	Server    ServerConfig    `yaml:"server"`
 	Services  []ServiceConfig `yaml:"services"`
 	RateLimit RateLimitConfig `yaml:"rate_limit"`
+	Cache     CacheConfig     `yaml:"cache"`
+	Redis     RedisConfig     `yaml:"redis"`
 }
 
 // Load reads the YAML config file from the given path
