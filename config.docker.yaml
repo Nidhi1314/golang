@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+services:
+  - name: user-service
+    prefix: /users
+    target: http://user-service:8081
+
+  - name: order-service
+    prefix: /orders
+    target: http://order-service:8082
+
+rate_limit:
+  requests_per_second: 10
+  burst: 20
+
+cache:
+  capacity: 100
+  ttl_seconds: 30
+
+redis:
+  addr: "redis:6379"
+  password: ""
+  db: 0

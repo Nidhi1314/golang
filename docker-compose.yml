@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.testserver
+    command: ["/app/testserver", "8081", "user-service"]
+    ports:
+      - "8081:8081"
+
+  order-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.testserver
+    command: ["/app/testserver", "8082", "order-service"]
+    ports:
+      - "8082:8082"
+
+  edgegate:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+      - user-service
+      - order-service
+    volumes:
+      - ./config.docker.yaml:/app/config.yaml
