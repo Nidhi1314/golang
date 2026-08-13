@@ -1,0 +1,18 @@
+# config.yaml
+# EdgeGate Configuration
+
+server:
+  port: 8080  # The port EdgeGate listens on
+
+services:
+  - name: user-service
+    prefix: /users         # Any request starting with /users
+    target: http://localhost:8081  # ...gets forwarded here
+
+  - name: order-service
+    prefix: /orders        # Any request starting with /orders
+    target: http://localhost:8082  # ...gets forwarded here
+
+rate_limit:
+  requests_per_second: 10  # Max requests allowed per client IP per second
+  burst: 20                # Max burst of requests allowed at once
