@@ -7,6 +7,9 @@ edgegate
 .DS_Store
 Thumbs.db
 
+# Redis snapshot (created when redis-server runs locally)
+dump.rdb
+
 # IDE files
 .idea/
 .vscode/
